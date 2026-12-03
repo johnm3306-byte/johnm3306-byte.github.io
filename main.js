@@ -477,5 +477,42 @@
 
   [serviceSwitcher, careerTrajectory].forEach(safely);
 
+  /* ---------- Gallery: arrows, dots, enlarge ---------- */
+  function gallery() {
+    var track = $(".g-track"); if (!track) return;
+    var items = $$(".g-item", track), dots = $(".g-dots"), prev = $(".g-prev"), next = $(".g-next");
+    var dlg = $(".g-lightbox"), dlgImg = dlg && $("img", dlg), dlgCap = dlg && $(".g-lb-cap", dlg);
+    var dotEls = items.map(function () { var d = document.createElement("i"); dots.appendChild(d); return d; });
+    function step() { return items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : track.clientWidth; }
+    function update() {
+      var i = Math.round(track.scrollLeft / step());
+      dotEls.forEach(function (d, k) { d.classList.toggle("on", k === i); });
+      if (prev) prev.disabled = track.scrollLeft < 4;
+      if (next) next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+    }
+    if (prev) prev.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: reduceMotion ? "auto" : "smooth" }); });
+    if (next) next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: reduceMotion ? "auto" : "smooth" }); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); track.scrollBy({ left: step() }); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); track.scrollBy({ left: -step() }); }
+    });
+    var t; track.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
+    window.addEventListener("resize", update);
+    if (dlg && dlg.showModal) {
+      $$(".g-open", track).forEach(function (b) {
+        b.addEventListener("click", function () {
+          var img = $("img", b), cap = b.parentElement.querySelector("figcaption");
+          dlgImg.src = img.src; dlgImg.alt = img.alt;
+          dlgCap.textContent = cap ? [].map.call(cap.children, function (c) { return c.textContent; }).join(" · ") : "";
+          dlg.showModal();
+        });
+      });
+      $(".g-close", dlg).addEventListener("click", function () { dlg.close(); });
+      dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    }
+    update();
+  }
+  safely(gallery);
+
   [basics, marquees, starfields, roleRotator, reveals, counters, cardFx, eventFilters, timeline, careerAccordion, copyEmail, scrolling, svgMotion].forEach(safely);
 })();
