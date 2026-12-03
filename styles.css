@@ -681,7 +681,7 @@ html:not(.js) .trust-list { flex-wrap: wrap; }
 
 
 /* ---------- Video work + "also published" lists ---------- */
-.videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.videos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 .video-card .img-frame { position: relative; }
 .video-card .img-frame img { aspect-ratio: 16 / 9; }
 .play { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(232, 82, 31, 0.92); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); transition: transform var(--base) var(--ease); }
@@ -700,5 +700,4 @@ html:not(.js) .trust-list { flex-wrap: wrap; }
 /* The current independent role sits above the timeline's role cards and stays visible */
 .jobs.is-single .job.job-now { display: block; margin-bottom: 18px; }
 
-@media (max-width: 1000px) { .videos { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) { .videos, .also-published { grid-template-columns: 1fr; } }
