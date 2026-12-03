@@ -678,3 +678,27 @@ html:not(.js) .trust-list { flex-wrap: wrap; }
   #about::before { width: 520px; height: 480px; right: -200px; top: -60px; opacity: .25; }
 }
 @media print { .ridge, #about::before { display: none !important; } }
+
+
+/* ---------- Video work + "also published" lists ---------- */
+.videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.video-card .img-frame { position: relative; }
+.video-card .img-frame img { aspect-ratio: 16 / 9; }
+.play { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(232, 82, 31, 0.92); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); transition: transform var(--base) var(--ease); }
+.play::after { content: ""; position: absolute; left: 22px; top: 17px; border-left: 16px solid var(--white); border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+.video-card:hover .play { transform: scale(1.12); }
+.video-card .article-body p:not(.article-meta) { color: var(--muted); font-size: 0.95rem; margin: 8px 0 0; }
+.also-published { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; }
+.also-published > div { padding: 22px 24px; }
+.also-published h3 { font-size: 1.15rem; margin-bottom: 10px; }
+.also-published ul { list-style: none; margin: 0; padding: 0; }
+.also-published li { padding: 9px 0; border-top: 1px solid var(--line); }
+.also-published li:first-child { border-top: 0; }
+.also-published a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 3px; transition: color var(--fast); }
+.also-published a:hover { color: var(--accent); }
+
+/* The current independent role sits above the timeline's role cards and stays visible */
+.jobs.is-single .job.job-now { display: block; margin-bottom: 18px; }
+
+@media (max-width: 1000px) { .videos { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .videos, .also-published { grid-template-columns: 1fr; } }
